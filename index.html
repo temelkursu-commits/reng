@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arxa Fon Rəngi Dəyişdirən Sayt</title>
+  <style>
+    :root{ --btn-bg: #ffffff; }
+    html,body{ height:100%; margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,\"Helvetica Neue\",Arial; }
+    body{
+      display:flex; align-items:center; justify-content:center; background:#f5f7fa; transition:background 500ms ease;
+    }
+    .card{
+      background:rgba(255,255,255,0.9);
+      padding:4vw;
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(20,20,40,0.08);
+      text-align:center;
+      width: min(90%, 400px);
+    }
+    h1{ margin:0 0 12px 0; font-size:20px; }
+    p{ margin:0 0 18px 0; color:#444; }
+    button{
+      appearance:none; border:0; background:var(--btn-bg); padding:12px 18px; border-radius:10px; cursor:pointer; font-weight:600; box-shadow:0 6px 18px rgba(20,20,40,0.06);
+    }
+    .controls{ display:flex; gap:8px; justify-content:center; align-items:center; }
+    .small{ font-size:13px; color:#666; margin-top:10px }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Arxa Fon Rəngini Dəyiş</h1>
+    <p>Butona basanda səhifənin arxa fon rəngi dəyişəcək.</p>
+
+    <div class="controls">
+      <button id="changeBtn">Rəngi dəyiş</button>
+      <button id="randomBtn">Təsadüfi rəng</button>
+    </div>
+    <div class="small">Hazırlayan: Sizin sadə HTML/JS nümunəniz</div>
+  </div>
+
+  <script>
+    // Rəng siyahısı — istəsəniz əlavə edə bilərsiniz
+    const colors = ['#ffedd5','#fed7e2','#e9d5ff','#dbeafe','#dcfce7','#fff7ed','#fef3c7','#fef2f2'];
+
+    const changeBtn = document.getElementById('changeBtn');
+    const randomBtn = document.getElementById('randomBtn');
+
+    // Saytda hazırki indexi saxlayır
+    let idx = 0;
+
+    function setBackground(color){
+      document.body.style.background = color;
+      // düymənin görünüşünə də rəng tətbiq edək (oxşar ton)
+      document.documentElement.style.setProperty('--btn-bg', '#ffffff');
+    }
+
+    changeBtn.addEventListener('click', () =>{
+      idx = (idx + 1) % colors.length;
+      setBackground(colors[idx]);
+    });
+
+    randomBtn.addEventListener('click', () =>{
+      // təsadüfi pastel rəng yaradacağıq
+      const r = Math.floor(150 + Math.random()*105);
+      const g = Math.floor(150 + Math.random()*105);
+      const b = Math.floor(150 + Math.random()*105);
+      setBackground(`rgb(${r}, ${g}, ${b})`);
+    });
+
+    // Başlanğıc rəngi təyin edək
+    setBackground(colors[0]);
+  </script>
+</body>
+</html>
